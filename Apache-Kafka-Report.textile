@@ -1,0 +1,49 @@
+h2. KAFKA REPORT
+
+h4. Giới thiệu:
+
+Apache Kafka là một hệ thống xử lý hàng đợi theo cơ chế publish-subscribe; Kafka còn hỗ trợ triển khai hệ thống thu thập log theo mô hình phân tán (distribute), phân chia (partition), và đồng bộ (replicate). Mã nguồn Kafka được thiết kế cho việc xử lý dữ liệu lớn khi đọc/ghi dữ liệu, giảm độ trễ trong quá trình truyền tải dữ liệu.
+Kafka là hệ thống logging lưu lại các trạng thái của hệ thống, nhằm phòng tránh mất thông tin khi hệ thống gặp sự cố.
+
+h4. Các khái niệm cơ bản:
+
+*     Kafka lưu, phân loại *message* theo *topics*.
+*     Kafka sử dụng *producers* để _*publish (pub)*_ *message* vào các *topics* ở trên
+*     Kafka sử dụng *consumers* để _*subscribe (sub)*_ vào *topics*, sau đó xử lý các *message* lấy được theo một logic nào đó
+*     Kafka thường được chạy dưới dạng cluster, khi đó mỗi server trong đó sẽ được gọi là *broker*
+Việc truyền tải dữ liệu giữa các hệ thống khác với Kafka broker được thực hiện thông qua giao thức TCP; việc phát triển, phân tích dữ liệu có thể thực hiện trên nhiều nền tảng ngôn ngữ lập trình khác nhau.
+
+h4. _Topic_
+
+Topic có thể hiểu là một ngôn ngữ chung giữa producer (người nói) và consumer (người nghe, sử dụng).
+Với mỗi topic, kafka sẽ duy trì thông qua partitioned log như hình sau: 
+
+!http://kafka.apache.org/images/log_anatomy.png!:http://kafka.apache.org/
+
+Mỗi partition là một chuỗi log, có thứ tự và không thể thay đổi.
+Mỗi message trong partition sẽ có id tăng dần , gọi là offset.
+Kafka cluster sẽ lưu lại mọi message đã được publish, cho dù message đó đã được sử dụng hay chưa. Thời gian lưu message có thể tuỳ chỉnh được thông qua log retention.
+Một điểm thú vị là Consumer sẽ điều khiển những gì mình muốn đọc thông qua offset của message, hay thậm chí là thứ tự đọc. Consumer có thể reset lại vị trí của offset để re-process lại một vài message nào đó.
+Message được gửi bởi producer đến một topic partition nào đó sẽ được đảm bảo thứ tự , thông qua offset
+
+h4. _Producer_
+
+Producer có nhiệm vụ chính là đẩy message vào topic. Cụ thể hơn là producer chọn message nào để đẩy vào partition nào trong topic. Nhiệm vụ này rất quan trọng, giúp cho kafka có khả năng "scale" tốt.
+
+h4. _Consumer_
+
+Thông thường thì một hệ thống messaging sẽ có 2 loại
+    Queue: Một message sẽ được xử lý bời một consumer
+    Pub/Sub: Một message sẽ được xử lý bởi một vài consumer thích hợp, tuỳ theo topic
+
+Với Kafka chúng ta có consumer group giúp chúng ta có thể làm được đồng thời cả 2 loại trên. Việc subscribe một topic sẽ được thực hiện bởi consumer group. Mỗi một message sẽ được gửi cho "duy nhất" một consumer instance trong một consumer group. Vậy:
+    Nếu nhiều consumer instance cùng group: chúng ta sẽ có một hệ thống queue
+    Nếu mỗi instance là một group, chúng ta sẽ có một hệ thống pub/sub
+
+Kafka đảm bảo consumer instance sẽ "nhìn thấy" message theo đúng thứ tự trong log
+
+Use case
+    Tracking hành động người dùng : các thông số như page view, search action của user sẽ được publish vào một topic và sẽ được xử lý sau
+    Log Aggregration: log sẽ được gửi từ nhiều server về một nơi thống nhất, sau đó có thể được làm sạch và xử lý theo một logic nào đó
+    Event-Sourcing: Lưu lại trạng thái của hệ thống để có thể phục hồi trong trường hợp system gặp sự cố.
+
