@@ -44,9 +44,9 @@ Kafka đảm bảo consumer instance sẽ "nhìn thấy" message theo đúng th�
 
 h4. _Use case_
 
-    *Tracking hành động người dùng:* các thông số như page view, search action của user sẽ được publish vào một topic và sẽ được xử lý sau
+*     *Tracking hành động người dùng:* các thông số như page view, search action của user sẽ được publish vào một topic và sẽ được xử lý sau
 
-    *Log Aggregration:* log sẽ được gửi từ nhiều server về một nơi thống nhất, sau đó có thể được làm sạch và xử lý theo một logic nào đó
+*     *Log Aggregration:* log sẽ được gửi từ nhiều server về một nơi thống nhất, sau đó có thể được làm sạch và xử lý theo một logic nào đó
 
-    *Event-Sourcing:* Lưu lại trạng thái của hệ thống để có thể phục hồi trong trường hợp system gặp sự cố.
+*     *Event-Sourcing:* Lưu lại trạng thái của hệ thống để có thể phục hồi trong trường hợp system gặp sự cố.
 
