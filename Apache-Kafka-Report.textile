@@ -1,18 +1,18 @@
 h2. KAFKA REPORT
 
-# "Giới thiệu":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#gi%E1%BB%9Bi-thi%E1%BB%87u
-# "Khái niệm":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#2-c%C3%A1c-kh%C3%A1i-ni%E1%BB%87m-c%C6%A1-b%E1%BA%A3n
-# "Use case":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#3-use-case
-# "Cài đặt":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#4-c%C3%A0i-%C4%91%E1%BA%B7t
-# "Start Server":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#5-start-server
-# "Ví dụ":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#6-v%C3%AD-d%E1%BB%A5-s%E1%BB%AD-d%E1%BB%A5ng-kafka-%C4%91%E1%BB%83-g%E1%BB%ADi-message-v%C3%A0-show-c%C3%A1c-message
+# "Giới thiệu":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#1-gi%E1%BB%9Bi-thi%E1%BB%87u-v%E1%BB%81-%C4%91%E1%BA%A7u-trang
+# "Khái niệm":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#2-c%C3%A1c-kh%C3%A1i-ni%E1%BB%87m-c%C6%A1-b%E1%BA%A3nv%E1%BB%81-%C4%91%E1%BA%A7u-trang
+# "Use case":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#3-use-case-v%E1%BB%81-%C4%91%E1%BA%A7u-trang
+# "Cài đặt":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#4-c%C3%A0i-%C4%91%E1%BA%B7t-v%E1%BB%81-%C4%91%E1%BA%A7u-trang
+# "Start Server":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#5-start-server-v%E1%BB%81-%C4%91%E1%BA%A7u-trang
+# "Ví dụ":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#6-v%C3%AD-d%E1%BB%A5-s%E1%BB%AD-d%E1%BB%A5ng-kafka-%C4%91%E1%BB%83-g%E1%BB%ADi-message-v%C3%A0-show-c%C3%A1c-message-v%E1%BB%81-%C4%91%E1%BA%A7u-trang
 
-h4. 1. Giới thiệu:
+h4. 1. Giới thiệu: ("về đầu trang":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#kafka-report)
 
 Apache Kafka là một hệ thống xử lý hàng đợi theo cơ chế publish-subscribe; Kafka còn hỗ trợ triển khai hệ thống thu thập log theo mô hình phân tán (distribute), phân chia (partition), và đồng bộ (replicate). Mã nguồn Kafka được thiết kế cho việc xử lý dữ liệu lớn khi đọc/ghi dữ liệu, giảm độ trễ trong quá trình truyền tải dữ liệu.
 Kafka là hệ thống logging lưu lại các trạng thái của hệ thống, nhằm phòng tránh mất thông tin khi hệ thống gặp sự cố.
 
-h4. 2. Các khái niệm cơ bản:
+h4. 2. Các khái niệm cơ bản:("về đầu trang":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#kafka-report)
 
 *     Kafka lưu, phân loại *message* theo *topics*.
 *     Kafka sử dụng *producers* để _*publish (pub)*_ *message* vào các *topics* ở trên
@@ -49,7 +49,7 @@ Với Kafka chúng ta có consumer group giúp chúng ta có thể làm được
 
 Kafka đảm bảo consumer instance sẽ "nhìn thấy" message theo đúng thứ tự trong log
 
-h4. 3. Use case
+h4. 3. Use case ("về đầu trang":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#kafka-report)
 
 *     *Tracking hành động người dùng:* các thông số như page view, search action của user sẽ được publish vào một topic và sẽ được xử lý sau
 
@@ -57,7 +57,7 @@ h4. 3. Use case
 
 *     *Event-Sourcing:* Lưu lại trạng thái của hệ thống để có thể phục hồi trong trường hợp system gặp sự cố.
 
-h4. 4. Cài đặt
+h4. 4. Cài đặt ("về đầu trang":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#kafka-report)
 
 Download kafka từ 1 trong số các link ở "đây":https://www.apache.org/dyn/closer.cgi?path=/kafka/0.8.2.0/kafka_2.10-0.8.2.0.tgz
 
@@ -68,14 +68,14 @@ Sau khi download từ link ở trên thì giải nén vào đâu đó:
 @tar -xzf kafka_2.10-0.8.2.0.tgz@
 @cd kafka_2.10-0.8.2.0@
 
-h4. 5. Start Server
+h4. 5. Start Server ("về đầu trang":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#kafka-report)
 
 Trong bộ cài đặt của Kafka có kèm theo sẵn Zookeeper nên ta có thể start server Zookeeper từ đó:
 @bin/zookeeper-server-start.sh config/zookeeper.properties@
 Tiếp theo là start server Kafka:
 @bin/kafka-server-start.sh config/server.properties@
 
-h4. 6. Ví dụ sử dụng Kafka để gửi message và show các message
+h4. 6. Ví dụ sử dụng Kafka để gửi message và show các message ("về đầu trang":https://github.com/NOSQL-2017/seminar-1312393-1312024/wiki/Apache-Kafka-Report/_edit#kafka-report)
 
 Đầu tiên (sau khi đã start server Zookeeper và Kafka), các chức năng đều được lưu trữ ở thư mục kafka_2.10-0.8.2.0/bin (hoặc kafka_2.10-0.8.2.0/bin/Windows nếu chạy trên Windows) nên ta dẫn vào thư mục này:
 @cd kafka_2.10-0.8.2.0/bin@
